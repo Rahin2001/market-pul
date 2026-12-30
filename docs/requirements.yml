@@ -1,0 +1,45 @@
+# MarketPulse requirements (schema_version 1).
+# Validate: python engineering-framework/scripts/requirements_model.py docs/requirements.yml
+# Approved by the owner (autonomous mode), 2026-12-30 (see docs/decisions.md).
+schema_version: 1
+profile: production-saas
+requirements:
+  - id: FR-001
+    title: 'Home dashboard displays market indices (NIFTY 50, SENSEX), category filters, quick categories, latest news, and upcoming IPO/FPO items, filtering news and items by selected category.'
+    risk: medium
+  - id: FR-002
+    title: 'Search filters instruments case-insensitively by company name, symbol, or type, and handles no-match states cleanly.'
+    risk: medium
+  - id: FR-003
+    title: 'Watchlist supports adding, removing, checking membership, and listing saved instruments without duplicates.'
+    risk: medium
+  - id: FR-004
+    title: 'Markets view lists categorized market indices and instruments with formatted prices and directional gain/loss values.'
+    risk: medium
+  - id: FR-005
+    title: 'Primary navigation defines and routes across the five MarketPulse tabs (Home, Markets, Search, Watchlist, More) consistently on native and web.'
+    risk: medium
+  - id: FR-006
+    title: 'Market value formatting and search query normalization handle empty, whitespace, boundary, and special-character inputs safely.'
+    risk: medium
+  - id: NFR-001
+    title: 'Line coverage of application logic code is at least 90%.'
+    risk: medium
+    verification:
+      required: [coverage]
+  - id: SEC-001
+    title: 'User-supplied search queries and external URLs are validated and sanitized to enforce length limits, strip control characters, reject unsafe URL schemes (allowing only https: and http:), and prevent crashes or injection.'
+    risk: high
+    verification:
+      required: [security_test]
+      supporting: [sast]
+  - id: SEC-002
+    title: 'No known vulnerable dependencies at or above high severity.'
+    risk: high
+    verification:
+      required: [dependency_scan]
+  - id: SEC-003
+    title: 'No static-analysis (SAST) findings at or above error severity.'
+    risk: high
+    verification:
+      required: [sast]
