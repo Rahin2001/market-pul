@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 import {
   View,
   Text,
@@ -6,29 +6,26 @@ import {
   ScrollView,
   StatusBar,
   Pressable,
-} from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+} from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 
 const COLORS = {
-  background: "#080C14",
-  card: "#121925",
-  card2: "#171F2D",
-  primary: "#35E89A",
-  white: "#FFFFFF",
-  text: "#DCE3EC",
-  muted: "#7E8A9D",
-  border: "#222C3B",
-  green: "#35E89A",
-  red: "#FF5C6C",
+  background: '#080C14',
+  card: '#121925',
+  card2: '#171F2D',
+  primary: '#35E89A',
+  white: '#FFFFFF',
+  text: '#DCE3EC',
+  muted: '#7E8A9D',
+  border: '#222C3B',
+  green: '#35E89A',
+  red: '#FF5C6C',
 };
 
 export default function HomeScreen() {
   return (
     <View style={styles.container}>
-      <StatusBar
-        barStyle="light-content"
-        backgroundColor={COLORS.background}
-      />
+      <StatusBar barStyle="light-content" backgroundColor={COLORS.background} />
 
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -38,11 +35,7 @@ export default function HomeScreen() {
         <View style={styles.header}>
           <View style={styles.logoRow}>
             <View style={styles.logoIcon}>
-              <Ionicons
-                name="trending-up"
-                size={22}
-                color="#06120C"
-              />
+              <Ionicons name="trending-up" size={22} color="#06120C" />
             </View>
 
             <Text style={styles.logoText}>
@@ -61,11 +54,7 @@ export default function HomeScreen() {
 
         {/* SEARCH */}
         <Pressable style={styles.searchBox}>
-          <Ionicons
-            name="search-outline"
-            size={21}
-            color={COLORS.muted}
-          />
+          <Ionicons name="search-outline" size={21} color={COLORS.muted} />
 
           <Text style={styles.searchText}>
             Search stocks, mutual funds, IPO, FPO...
@@ -111,35 +100,17 @@ export default function HomeScreen() {
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={styles.quickContainer}
         >
-          <QuickCategory
-            icon="trending-up-outline"
-            title="Stocks"
-          />
+          <QuickCategory icon="trending-up-outline" title="Stocks" />
 
-          <QuickCategory
-            icon="document-text-outline"
-            title="IPO"
-          />
+          <QuickCategory icon="document-text-outline" title="IPO" />
 
-          <QuickCategory
-            icon="briefcase-outline"
-            title="FPO"
-          />
+          <QuickCategory icon="briefcase-outline" title="FPO" />
 
-          <QuickCategory
-            icon="wallet-outline"
-            title="Mutual Funds"
-          />
+          <QuickCategory icon="wallet-outline" title="Mutual Funds" />
 
-          <QuickCategory
-            icon="sparkles-outline"
-            title="NFO"
-          />
+          <QuickCategory icon="sparkles-outline" title="NFO" />
 
-          <QuickCategory
-            icon="bar-chart-outline"
-            title="Results"
-          />
+          <QuickCategory icon="bar-chart-outline" title="Results" />
         </ScrollView>
 
         {/* LATEST NEWS */}
@@ -193,20 +164,14 @@ export default function HomeScreen() {
             </View>
 
             <View style={styles.upcomingText}>
-              <Text style={styles.upcomingTitle}>
-                IPO
-              </Text>
+              <Text style={styles.upcomingTitle}>IPO</Text>
 
               <Text style={styles.upcomingSubtitle}>
                 Upcoming public issues
               </Text>
             </View>
 
-            <Ionicons
-              name="chevron-forward"
-              size={20}
-              color={COLORS.muted}
-            />
+            <Ionicons name="chevron-forward" size={20} color={COLORS.muted} />
           </View>
 
           <View style={styles.divider} />
@@ -221,20 +186,14 @@ export default function HomeScreen() {
             </View>
 
             <View style={styles.upcomingText}>
-              <Text style={styles.upcomingTitle}>
-                FPO
-              </Text>
+              <Text style={styles.upcomingTitle}>FPO</Text>
 
               <Text style={styles.upcomingSubtitle}>
                 Follow-on public offers
               </Text>
             </View>
 
-            <Ionicons
-              name="chevron-forward"
-              size={20}
-              color={COLORS.muted}
-            />
+            <Ionicons name="chevron-forward" size={20} color={COLORS.muted} />
           </View>
         </View>
       </ScrollView>
@@ -252,18 +211,8 @@ function Category({
   active?: boolean;
 }) {
   return (
-    <View
-      style={[
-        styles.category,
-        active && styles.categoryActive,
-      ]}
-    >
-      <Text
-        style={[
-          styles.categoryText,
-          active && styles.categoryTextActive,
-        ]}
-      >
+    <View style={[styles.category, active && styles.categoryActive]}>
+      <Text style={[styles.categoryText, active && styles.categoryTextActive]}>
         {title}
       </Text>
     </View>
@@ -291,11 +240,7 @@ function MarketCard({
 
       <View style={styles.changeRow}>
         <Ionicons
-          name={
-            positive
-              ? "arrow-up-outline"
-              : "arrow-down-outline"
-          }
+          name={positive ? 'arrow-up-outline' : 'arrow-down-outline'}
           size={13}
           color={positive ? COLORS.green : COLORS.red}
         />
@@ -304,9 +249,7 @@ function MarketCard({
           style={[
             styles.changeText,
             {
-              color: positive
-                ? COLORS.green
-                : COLORS.red,
+              color: positive ? COLORS.green : COLORS.red,
             },
           ]}
         >
@@ -329,11 +272,7 @@ function QuickCategory({
   return (
     <Pressable style={styles.quickItem}>
       <View style={styles.quickIcon}>
-        <Ionicons
-          name={icon}
-          size={21}
-          color={COLORS.primary}
-        />
+        <Ionicons name={icon} size={21} color={COLORS.primary} />
       </View>
 
       <Text style={styles.quickTitle}>{title}</Text>
@@ -357,48 +296,26 @@ function NewsCard({
   return (
     <Pressable style={styles.newsCard}>
       <View style={styles.newsIcon}>
-        <Ionicons
-          name={icon}
-          size={23}
-          color={COLORS.primary}
-        />
+        <Ionicons name={icon} size={23} color={COLORS.primary} />
       </View>
 
       <View style={styles.newsContent}>
-        <Text style={styles.newsCategory}>
-          {category}
-        </Text>
+        <Text style={styles.newsCategory}>{category}</Text>
 
-        <Text style={styles.newsTitle}>
-          {title}
-        </Text>
+        <Text style={styles.newsTitle}>{title}</Text>
 
-        <Text style={styles.newsTime}>
-          {time}
-        </Text>
+        <Text style={styles.newsTime}>{time}</Text>
       </View>
 
-      <Ionicons
-        name="chevron-forward"
-        size={19}
-        color={COLORS.muted}
-      />
+      <Ionicons name="chevron-forward" size={19} color={COLORS.muted} />
     </Pressable>
   );
 }
 
 /* SECTION */
 
-function SectionTitle({
-  title,
-}: {
-  title: string;
-}) {
-  return (
-    <Text style={styles.sectionTitle}>
-      {title}
-    </Text>
-  );
+function SectionTitle({ title }: { title: string }) {
+  return <Text style={styles.sectionTitle}>{title}</Text>;
 }
 
 /* STYLES */
@@ -416,15 +333,15 @@ const styles = StyleSheet.create({
 
   header: {
     paddingHorizontal: 20,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     marginBottom: 22,
   },
 
   logoRow: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
   },
 
   logoIcon: {
@@ -432,15 +349,15 @@ const styles = StyleSheet.create({
     height: 36,
     borderRadius: 11,
     backgroundColor: COLORS.primary,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
     marginRight: 10,
   },
 
   logoText: {
     color: COLORS.white,
     fontSize: 24,
-    fontWeight: "800",
+    fontWeight: '800',
   },
 
   logoGreen: {
@@ -454,8 +371,8 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.card,
     borderWidth: 1,
     borderColor: COLORS.border,
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     paddingHorizontal: 16,
   },
 
@@ -489,25 +406,25 @@ const styles = StyleSheet.create({
   categoryText: {
     color: COLORS.muted,
     fontSize: 13,
-    fontWeight: "500",
+    fontWeight: '500',
   },
 
   categoryTextActive: {
-    color: "#06120C",
-    fontWeight: "700",
+    color: '#06120C',
+    fontWeight: '700',
   },
 
   sectionTitle: {
     color: COLORS.white,
     fontSize: 19,
-    fontWeight: "700",
+    fontWeight: '700',
     marginTop: 25,
     marginBottom: 13,
     paddingHorizontal: 20,
   },
 
   marketRow: {
-    flexDirection: "row",
+    flexDirection: 'row',
     paddingHorizontal: 20,
     gap: 12,
   },
@@ -524,25 +441,25 @@ const styles = StyleSheet.create({
   marketName: {
     color: COLORS.muted,
     fontSize: 12,
-    fontWeight: "600",
+    fontWeight: '600',
   },
 
   marketValue: {
     color: COLORS.white,
     fontSize: 21,
-    fontWeight: "800",
+    fontWeight: '800',
     marginTop: 7,
   },
 
   changeRow: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     marginTop: 6,
   },
 
   changeText: {
     fontSize: 12,
-    fontWeight: "600",
+    fontWeight: '600',
     marginLeft: 2,
   },
 
@@ -554,7 +471,7 @@ const styles = StyleSheet.create({
 
   quickItem: {
     width: 76,
-    alignItems: "center",
+    alignItems: 'center',
     marginRight: 10,
   },
 
@@ -565,29 +482,29 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.card,
     borderWidth: 1,
     borderColor: COLORS.border,
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 
   quickTitle: {
     color: COLORS.muted,
     fontSize: 10,
     marginTop: 7,
-    textAlign: "center",
+    textAlign: 'center',
   },
 
   sectionHeader: {
     marginTop: 5,
     paddingRight: 20,
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
 
   seeAll: {
     color: COLORS.primary,
     fontSize: 13,
-    fontWeight: "600",
+    fontWeight: '600',
   },
 
   newsCard: {
@@ -598,8 +515,8 @@ const styles = StyleSheet.create({
     borderColor: COLORS.border,
     borderRadius: 16,
     padding: 14,
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
   },
 
   newsIcon: {
@@ -607,8 +524,8 @@ const styles = StyleSheet.create({
     height: 46,
     borderRadius: 13,
     backgroundColor: COLORS.card2,
-    justifyContent: "center",
-    alignItems: "center",
+    justifyContent: 'center',
+    alignItems: 'center',
     marginRight: 12,
   },
 
@@ -619,14 +536,14 @@ const styles = StyleSheet.create({
   newsCategory: {
     color: COLORS.primary,
     fontSize: 9,
-    fontWeight: "800",
+    fontWeight: '800',
     marginBottom: 4,
   },
 
   newsTitle: {
     color: COLORS.white,
     fontSize: 14,
-    fontWeight: "600",
+    fontWeight: '600',
     lineHeight: 19,
   },
 
@@ -647,8 +564,8 @@ const styles = StyleSheet.create({
 
   upcomingItem: {
     minHeight: 68,
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
   },
 
   upcomingIcon: {
@@ -656,8 +573,8 @@ const styles = StyleSheet.create({
     height: 42,
     borderRadius: 12,
     backgroundColor: COLORS.card2,
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
     marginRight: 12,
   },
 
@@ -668,7 +585,7 @@ const styles = StyleSheet.create({
   upcomingTitle: {
     color: COLORS.white,
     fontSize: 14,
-    fontWeight: "700",
+    fontWeight: '700',
   },
 
   upcomingSubtitle: {

@@ -4,9 +4,7 @@ export default function MarketsScreen() {
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Markets</Text>
-      <Text style={styles.subtitle}>
-        Market data will appear here.
-      </Text>
+      <Text style={styles.subtitle}>Market data will appear here.</Text>
     </View>
   );
 }
