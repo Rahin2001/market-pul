@@ -90,43 +90,28 @@ export default function SearchScreen() {
 
         {query.length > 0 ? (
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>
-              Search Results
-            </Text>
+            <Text style={styles.sectionTitle}>Search Results</Text>
 
             {results.length > 0 ? (
               results.map((item) => (
-                <Pressable
-                  key={item.symbol}
-                  style={styles.resultCard}
-                >
+                <Pressable key={item.symbol} style={styles.resultCard}>
                   <View style={styles.iconBox}>
-                    <Text style={styles.iconText}>
-                      {item.symbol.charAt(0)}
-                    </Text>
+                    <Text style={styles.iconText}>{item.symbol.charAt(0)}</Text>
                   </View>
 
                   <View style={styles.resultInfo}>
-                    <Text style={styles.resultName}>
-                      {item.name}
-                    </Text>
+                    <Text style={styles.resultName}>{item.name}</Text>
 
-                    <Text style={styles.resultSymbol}>
-                      {item.symbol}
-                    </Text>
+                    <Text style={styles.resultSymbol}>{item.symbol}</Text>
                   </View>
 
                   <View style={styles.typeBadge}>
-                    <Text style={styles.typeText}>
-                      {item.type}
-                    </Text>
+                    <Text style={styles.typeText}>{item.type}</Text>
                   </View>
                 </Pressable>
               ))
             ) : (
-              <Text style={styles.noResults}>
-                No results found
-              </Text>
+              <Text style={styles.noResults}>No results found</Text>
             )}
           </View>
         ) : (
@@ -134,9 +119,7 @@ export default function SearchScreen() {
             {/* POPULAR SEARCHES */}
 
             <View style={styles.section}>
-              <Text style={styles.sectionTitle}>
-                Popular Searches
-              </Text>
+              <Text style={styles.sectionTitle}>Popular Searches</Text>
 
               {sampleResults.slice(0, 4).map((item) => (
                 <Pressable
@@ -145,19 +128,13 @@ export default function SearchScreen() {
                   onPress={() => setQuery(item.symbol)}
                 >
                   <View style={styles.iconBox}>
-                    <Text style={styles.iconText}>
-                      {item.symbol.charAt(0)}
-                    </Text>
+                    <Text style={styles.iconText}>{item.symbol.charAt(0)}</Text>
                   </View>
 
                   <View style={styles.resultInfo}>
-                    <Text style={styles.resultName}>
-                      {item.name}
-                    </Text>
+                    <Text style={styles.resultName}>{item.name}</Text>
 
-                    <Text style={styles.resultSymbol}>
-                      {item.symbol}
-                    </Text>
+                    <Text style={styles.resultSymbol}>{item.symbol}</Text>
                   </View>
 
                   <Text style={styles.arrow}>›</Text>
@@ -168,9 +145,7 @@ export default function SearchScreen() {
             {/* CATEGORIES */}
 
             <View style={styles.section}>
-              <Text style={styles.sectionTitle}>
-                Explore
-              </Text>
+              <Text style={styles.sectionTitle}>Explore</Text>
 
               <View style={styles.categories}>
                 {[
@@ -186,9 +161,7 @@ export default function SearchScreen() {
                     style={styles.category}
                     onPress={() => setQuery(category)}
                   >
-                    <Text style={styles.categoryText}>
-                      {category}
-                    </Text>
+                    <Text style={styles.categoryText}>{category}</Text>
                   </Pressable>
                 ))}
               </View>
