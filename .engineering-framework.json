@@ -40,5 +40,5 @@
       "Bash(gh secret set:*)"
     ]
   },
-  "agents": ["claude"]
+  "agents": ["claude", "gemini"]
 }
